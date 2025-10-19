@@ -2,25 +2,49 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #1b212d;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-kumbh: var(--font-kumbh-sans);
+  --color-primary: #c8ee44;
+  --color-secondary: #29a073;
+  --color-1: #1b212d;
+  --color-2: #929eae;
+  --color-3: #78778b;
+  --color-gray-1: #fafafa;
+  --color-gray-2: #f8f8f8;
+  --color-gray-3: #f5f5f5;
+  --color-gray-5: #f2f2f2;
+  --color-darkish: #363a3f;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply font-kumbh;
   }
-}
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-kumbh), Helvetica, sans-serif;
+  }
+  @keyframes slide {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+  }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  .animate-slide {
+    animation: slide 5s linear infinite alternate;
+  }
+  @keyframes shimmer {
+    100% {
+      transform: translateX(100%);
+    }
+  }
 }
