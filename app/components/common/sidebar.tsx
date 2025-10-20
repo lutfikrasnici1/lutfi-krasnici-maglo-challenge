@@ -4,7 +4,7 @@ import Link from "next/link";
 import magloLogo from "@/public/maglo_logo.png";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import { ExitIcon, HelpIcon } from "./icons";
+import { CloseIcon, ExitIcon, HelpIcon } from "./icons";
 import { logOutUser } from "@/app/actions/user.actions";
 import toast from "react-hot-toast";
 import { Route, routes } from "@/app/const/routes";
@@ -50,8 +50,19 @@ export const Sidebar = () => {
   };
 
   return (
-    <div className="h-screen md:flex flex-col w-full max-w-[250px] bg-gray-1 px-6 py-[30px] md:fixed top-0 left-0 hidden">
-      <Image src={magloLogo} alt="Maglo logo" width={122} className="mb-20" />
+    <div
+      id="navbar"
+      className="h-screen md:flex flex-col w-full max-w-[75%] md:max-w-[250px] bg-gray-1 px-6 py-[30px] absolute md:fixed top-0 left-0 hidden transition-all"
+    >
+      <div className="flex flex-row items-start">
+        <Image src={magloLogo} alt="Maglo logo" width={122} className="mb-20" />
+        <CloseIcon
+          className="w-5 h-5 md:hidden ml-auto"
+          onClick={() => {
+            document.getElementById("navbar")?.classList.toggle("hidden");
+          }}
+        />
+      </div>
 
       <div className="flex flex-col gap-1 flex-1">
         {routes.map((route) => (

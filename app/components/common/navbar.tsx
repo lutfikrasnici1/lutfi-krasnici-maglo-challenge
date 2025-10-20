@@ -1,6 +1,11 @@
 "use client";
 import React, { useMemo } from "react";
-import { CaretIcon, NotificationsIcon, SearchIcon } from "./icons";
+import {
+  CaretIcon,
+  HamburgerMenuIcon,
+  NotificationsIcon,
+  SearchIcon,
+} from "./icons";
 import mockUserImage from "@/public/mock-user.png";
 import Image from "next/image";
 import { User } from "@/app/types/user.type";
@@ -11,18 +16,24 @@ export const Navbar = ({ user }: { user: User | undefined }) => {
   const pathname = usePathname();
 
   const title = useMemo(() => {
-    const aa = routes.find((r) => r.path === pathname);
-    return aa?.title ?? "";
+    const currentRoute = routes.find((r) => r.path === pathname);
+    return currentRoute?.title ?? "";
   }, [pathname]);
 
   return (
     <div className="w-full flex flex-row items-center ">
+      <HamburgerMenuIcon
+        className="w-5 h-5 mr-3 md:hidden text-1 "
+        onClick={() => {
+          document.getElementById("navbar")?.classList.toggle("hidden");
+        }}
+      />
       <h1 className=" font-semibold text-[25px] leading-[100%] text-foreground ">
         {title}
       </h1>
 
-      <div className="ml-auto flex flex-row items-center gap-x-[45px]">
-        <div className="flex flex-row  gap-x-[45px]">
+      <div className="ml-auto flex flex-row items-center gap-x-5 md:gap-x-[45px]">
+        <div className="flex flex-row gap-x-5  md:gap-x-[45px]">
           <SearchIcon className="text-2 hover:text-1 cursor-pointer" />
           <NotificationsIcon className="text-2 hover:text-1 cursor-pointer" />
         </div>
